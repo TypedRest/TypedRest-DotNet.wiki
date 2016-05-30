@@ -9,8 +9,8 @@ Pretty standard stuff, right? The problem is that all this knowledge currently o
 ```csharp
 var client = new HttpClient {BaseAddress = new Uri("http://myservice/")};
 
-var peopleRespone = await client.GetAsync("people");
-var peopleList = await peopleRespone.Content.ReadAsAsync<List<Person>>();
+var peopleResponse = await client.GetAsync("people");
+var peopleList = await peopleResponse.Content.ReadAsAsync<List<Person>>();
 
 var janeResponse = await client.GetAsync("people/jane");
 var jane = await janeResponse.Content.ReadAsAsync<Person>();
