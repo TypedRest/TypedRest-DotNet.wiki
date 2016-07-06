@@ -81,7 +81,7 @@ class MyServiceEndpoint : EntryEndpoint
 class PersonCollectionEndpoint : CollectionEndpointBase<Person, PersonEndpoint>
 {
   // Hard-coding the relative URI here makes the constructor signature nicer
-  public PersonCollectionEndpoint(IEndpoint parent) : base(parent, relativeUri: "people")
+  public PersonCollectionEndpoint(IEndpoint referrer) : base(referrer, relativeUri: "people")
   {}
 
   public override PersonEndpoint this[Uri relativeUri] => new PersonEndpoint(this, relativeUri);
@@ -89,7 +89,7 @@ class PersonCollectionEndpoint : CollectionEndpointBase<Person, PersonEndpoint>
 
 class PersonEndpoint : ElementEndpoint<Person>
 {
-  public PersonEndpoint(IEndpoint parent, Uri relativeUri) : base(parent, relativeUri)
+  public PersonEndpoint(IEndpoint referrer, Uri relativeUri) : base(referrer, relativeUri)
   {}
 
   // ActionEndpoint is a specific type of trigger endpoint that takes no input and provides no output
